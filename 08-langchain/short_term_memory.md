@@ -77,7 +77,7 @@ long conversations can exceed the LLM’s context window. Common solutions are:
 - **Custom strategies** - (ex: msg filtering)
 
 **Trim Messages:**
-To trim message history in an agent, use the @before_model middleware decorator:
+To trim message history in an agent, use the `@before_model` middleware decorator:
 
 ```python
 from langchain.messages import RemoveMessage
