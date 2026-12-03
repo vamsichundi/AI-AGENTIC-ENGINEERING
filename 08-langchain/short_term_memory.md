@@ -76,6 +76,9 @@ long conversations can exceed the LLM’s context window. Common solutions are:
 - **Summarize Messages** - Summarize earlier Messages and replace them with summary
 - **Custom strategies** - (ex: msg filtering)
 
+**Delete Messages:**
+Useful when you want to remove specific messages or clear the entire message history
+
 **Summarizing messages:**
 Trimming or removing messages can drop useful context from the history. Summarizing older messages with a chat model avoids that loss while keeping the prompt compact.
 
