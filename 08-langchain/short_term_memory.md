@@ -118,6 +118,26 @@ agent = create_agent(
 **Delete Messages:**
 Useful when you want to remove specific messages or clear the entire message history
 
+To remove specific messages:
+```python
+from langchain.messages import RemoveMessage  
+
+def delete_messages(state):
+    messages = state["messages"]
+    if len(messages) > 2:
+        # remove the earliest two messages
+        return {"messages": [RemoveMessage(id=m.id) for m in messages[:2]]}
+```
+
+To remove all messages:
+
+```python
+from langgraph.graph.message import REMOVE_ALL_MESSAGES  
+
+def delete_messages(state):
+    return {"messages": [RemoveMessage(id=REMOVE_ALL_MESSAGES)]}
+```
+
 **Summarizing messages:**
 Trimming or removing messages can drop useful context from the history. Summarizing older messages with a chat model avoids that loss while keeping the prompt compact.
 
@@ -134,5 +154,54 @@ agent = create_agent(
             keep=("messages", 20),
         ),
     ],
+)
+```
+
+**Accessing Short term memory:**
+1. using tools
+2. using prompts
+3. using `@before_model`
+4. using `@after_model`
+
+**using `@before_model`**
+
+Access short term memory (state) in @before_model middleware via `AgentState` to process messages before model calls.
+```python
+@before_model
+def trim_messages(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
+    """Keep only the last few messages to fit context window."""
+    messages = state["messages"]
+    return {
+        "messages": [
+            RemoveMessage(id=REMOVE_ALL_MESSAGES),
+            *new_messages
+        ]
+    }
+agent = create_agent(
+    "gpt-5-nano",
+    tools=[],
+    middleware=[trim_messages],
+    checkpointer=InMemorySaver()
+)
+```
+**using `@after_model`**
+
+Access short term memory (state) in @after_model middleware via `AgentState` to process messages before model calls.
+```python
+@after_model
+def trim_messages(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
+    """Keep only the last few messages to fit context window."""
+    messages = state["messages"]
+    return {
+        "messages": [
+            RemoveMessage(id=REMOVE_ALL_MESSAGES),
+            *new_messages
+        ]
+    }
+agent = create_agent(
+    "gpt-5-nano",
+    tools=[],
+    middleware=[trim_messages],
+    checkpointer=InMemorySaver()
 )
 ```
