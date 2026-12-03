@@ -76,6 +76,45 @@ long conversations can exceed the LLM’s context window. Common solutions are:
 - **Summarize Messages** - Summarize earlier Messages and replace them with summary
 - **Custom strategies** - (ex: msg filtering)
 
+**Trim Messages:**
+To trim message history in an agent, use the @before_model middleware decorator:
+
+```python
+from langchain.messages import RemoveMessage
+from langgraph.graph.message import REMOVE_ALL_MESSAGES
+from langgraph.checkpoint.memory import InMemorySaver
+from langchain.agents import create_agent, AgentState
+from langchain.agents.middleware import before_model
+from langgraph.runtime import Runtime
+from langchain_core.runnables import RunnableConfig
+from typing import Any
+
+@before_model
+def trim_messages(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
+    """Keep only the last few messages to fit context window."""
+    messages = state["messages"]
+
+    if len(messages) <= 3:
+        return None  # No changes needed
+
+    first_msg = messages[0]
+    recent_messages = messages[-3:] if len(messages) % 2 == 0 else messages[-4:]
+    new_messages = [first_msg] + recent_messages
+
+    return {
+        "messages": [
+            RemoveMessage(id=REMOVE_ALL_MESSAGES),
+            *new_messages
+        ]
+    }
+
+agent = create_agent(
+    "gpt-6.1-sol",
+    tools=[...],
+    middleware=[trim_messages],
+    checkpointer=InMemorySaver(),
+)
+```
 **Delete Messages:**
 Useful when you want to remove specific messages or clear the entire message history
 
