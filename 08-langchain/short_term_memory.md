@@ -40,3 +40,38 @@ with PostgresSaver.from_conn_string(DB_URI) as checkpointer:
         checkpointer=checkpointer,
     )
 ```
+**Customizing agent memory:**
+
+Agents use `AgentState` to manage short term memory, the conversation history via a messages key.
+
+To add additional fields custom state schemas are passed to `create_agent` using the `state_schema` parameter.
+
+```python
+class CustomAgentState(AgentState):
+    user_id: str
+    preferences: dict
+
+agent = create_agent(
+    "gpt-6.1-sol",
+    state_schema=CustomAgentState,
+    checkpointer=InMemorySaver(),
+)
+
+# Custom state can be passed in invoke
+result = agent.invoke(
+    {
+        "messages": [{"role": "user", "content": "Hello"}],
+        "user_id": "user_123",
+        "preferences": {"theme": "dark"}
+    },
+    {"configurable": {"thread_id": "1"}}
+)
+```
+
+**Common Patterns**
+long conversations can exceed the LLM’s context window. Common solutions are:
+
+- **Trim Messages** - Remove first or last N messages (before calling LLM)
+- **Delete Messages** - Delete messages permanently from langGraph state 
+- **Summarize Messages** - Summarize earlier Messages and replace them with summary
+- **Custom strategies** - (ex: msg filtering)
