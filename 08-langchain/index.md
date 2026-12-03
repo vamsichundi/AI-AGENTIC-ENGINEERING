@@ -24,7 +24,8 @@
 22. langchain_core.tools
 23. langchain_core.embeddings
 24. langchain_core.documents
-25. langchain_core.utils.function_calling
+25. langchain_core.runnables
+26. langchain_core.utils.function_calling
 
 ### Python useful packages and how to use
 
