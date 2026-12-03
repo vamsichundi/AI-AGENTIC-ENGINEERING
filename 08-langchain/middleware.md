@@ -1,5 +1,32 @@
 # Middleware Overview
 
+## Index
+
+1. [Middleware Overview](#middleware-overview)
+2. [Prebuilt Middleware](#prebuilt-middleware)
+   - [Core Prebuilt Middleware Reference](#core-prebuilt-middleware-reference)
+   - [Additional Middleware](#additional-middleware)
+3. [Implementation Examples](#implementation-examples)
+   - [Tool Execution & Limits](#tool-execution--limits)
+     - [`ToolErrorMiddleware`](#toolerrormiddleware)
+     - [`ToolRetryMiddleware`](#toolretrymiddleware)
+     - [`ToolCallLimitMiddleware`](#toolcalllimitmiddleware)
+   - [Model Resilience, Limits & Refusals](#model-resilience-limits--refusals)
+     - [`ModelFallbackMiddleware`](#modelfallbackmiddleware)
+     - [`ModelRetryMiddleware`](#modelretrymiddleware)
+     - [`ModelCallLimitMiddleware`](#modelcalllimitmiddleware)
+     - [`ModelFallbackMiddleware` and `ModelRefusalMiddleware`](#modelfallbackmiddleware-and-modelrefusalmiddleware)
+   - [Context, Planning & Tool Selection](#context-planning--tool-selection)
+     - [`SummarizationMiddleware`](#summarizationmiddleware)
+     - [`TodoListMiddleware`](#todolistmiddleware)
+     - [`LLMToolSelectorMiddleware`](#llmtoolselectormiddleware)
+   - [Human Oversight & PII Safety](#human-oversight--pii-safety)
+     - [`HumanInTheLoopMiddleware`](#humanintheloopmiddleware)
+     - [`PIIMiddleware`](#piimiddleware)
+     - [`PIIMiddleware` (Custom SSN Detector)](#piimiddleware-custom-ssn-detector)
+
+# Middleware Overview
+
 Middleware provides a way to more tightly control what happens inside the agent. It is useful for the following:
 
 - **Observability:** Tracking agent behavior with logging, analytics, and debugging.
