@@ -75,3 +75,9 @@ long conversations can exceed the LLM’s context window. Common solutions are:
 - **Delete Messages** - Delete messages permanently from langGraph state 
 - **Summarize Messages** - Summarize earlier Messages and replace them with summary
 - **Custom strategies** - (ex: msg filtering)
+
+**Summarizing messages:**
+Trimming or removing messages can drop useful context from the history. Summarizing older messages with a chat model avoids that loss while keeping the prompt compact.
+
+To summarize message history in an agent, use the built-in `SummarizationMiddleware`:
+
