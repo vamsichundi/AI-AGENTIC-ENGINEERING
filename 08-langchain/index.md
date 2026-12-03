@@ -51,7 +51,8 @@ agent = create_agent(
         update_favourite_colour,
     ],
     checkpointer=InMemorySaver(),
-    middleware=[]
+    middleware=[],
+    response_format=<pydantic_model>
 )
 ```
 
