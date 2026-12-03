@@ -81,3 +81,16 @@ Trimming or removing messages can drop useful context from the history. Summariz
 
 To summarize message history in an agent, use the built-in `SummarizationMiddleware`:
 
+```python
+agent = create_agent(
+    model="gpt-6.1-sol",
+    tools=[your_weather_tool, your_calculator_tool],
+    middleware=[
+        SummarizationMiddleware(
+            model="gpt-5.4-mini",
+            trigger=("tokens", 4000),
+            keep=("messages", 20),
+        ),
+    ],
+)
+```
