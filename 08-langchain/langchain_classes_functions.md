@@ -43,7 +43,9 @@
 ### `langchain.messages`
 - `AIMessage` — Message representing a response produced by a chat model.
 - `AnyMessage` — Union or base type annotation covering standard chat message types in state and handlers.
+- `HumanMessage` — Message representing input from a human user.
 - `RemoveMessage` — Removes specific messages from state history by message ID.
+- `SystemMessage` — Message setting system instructions or persona context for a model.
 - `ToolMessage` — Message representing the result or error output returned from a tool call.
 
 ### `langchain.tools`
@@ -60,6 +62,7 @@
 - `ChatPromptTemplate` — Constructs multi-role chat prompts with template variables.
 
 ### `langchain_core.runnables`
+- `Runnable` — Base interface for composable LangChain units supporting `invoke`, `ainvoke`, `stream`, `astream`, and `batch`.
 - `RunnableConfig` — Execution config dictionary (e.g., `thread_id`, callbacks, tags, metadata).
 
 ### `langchain_classic.output_parsers`
