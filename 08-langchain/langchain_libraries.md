@@ -46,3 +46,28 @@ Where legacy chains, retrievers, indexes, and `AgentExecutor` moved in v1.
 
 ```bash
 pip install langchain-classic
+
+```
+- `langchain_classic.agents — AgentExecutor, create_tool_calling_agent`
+
+## 4. `langchain-community` — Community integrations
+
+- `langchain_community.utilities`
+
+## 5. LangGraph packages
+
+- `langgraph.types`
+- `langgraph.runtime`
+- `langgraph.checkpoint.memory` (from the `langgraph-checkpoint` package)
+- `langgraph.graph.message` (`REMOVE_ALL_MESSAGES`)
+
+## 6. Partner and integration packages
+
+Independently versioned integration packages maintained by LangChain.
+
+- `langchain_google_genai` (`langchain-google-genai`)
+- `langchain_mcp_adapters` (`langchain_mcp_adapters.client`)
+  - Superseded as of `langchain>=1.4.0` by the built-in `langchain.mcp` namespace with `MCPAdapter`:
+
+```bash
+pip install "langchain[mcp]"
