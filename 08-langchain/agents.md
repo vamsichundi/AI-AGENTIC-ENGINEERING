@@ -30,3 +30,44 @@ you can configure the basics directly with the `model=`, `tools=`, and `system_p
 - **Memory** - Memory lets your application remember previous interactions within a single thread or conversatio
 - **AgentState** - Every agent manages its execution context through AgentState, a typed dictionary that holds the current conversation history and any custom fields your tools and middleware need.
 - **Context** - 
+
+```python
+from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+@tool
+def search(query: str) -> str:
+    """Search for information."""
+    return f"Results for: {query}"
+
+class Answer(BaseModel):
+    summary: str
+    confidence: float
+
+class MyState(AgentState):
+    user_id: str
+    call_count: int
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[search],
+    system_prompt="You are a helpful assistant. Be concise and accurate.",
+    response_format=Answer,
+    checkpointer=InMemorySaver(),
+    state_schema=MyState,
+)
+
+config = {"configurable": {"thread_id": str(uuid7())}}
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]},
+    config=config,
+)
+
+# A follow-up turn on the same conversation: reuse the same thread_id to keep history
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What about tomorrow?"}]},
+    config=config,
+)
+```
