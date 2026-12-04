@@ -99,5 +99,5 @@ Provider-specific reasoning is normalized: an Anthropic thinking block and an Op
 ### Multimodal
 Multimodality refers to the ability to work with data that comes in different forms, such as text, audio, images, and video. LangChain includes standard types for these data that can be used across providers
 
-> [!INFO]
+> [!important]
 > refer https://docs.langchain.com/oss/python/langchain/messages
