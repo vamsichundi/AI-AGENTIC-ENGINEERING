@@ -177,6 +177,22 @@ def get_user_info(runtime: ToolRuntime) -> str:
     user_id = runtime.state["user_id"]
     return "User is John Smith" if user_id == "user_123" else "Unknown user"
 
+@tool
+def update_user_info(runtime: ToolRuntime[CustomContext, CustomState],) -> Command:
+    """Look up and update user info."""
+    user_id = runtime.context.user_id
+    name = "John Smith" if user_id == "user_123" else "Unknown user"
+    return Command(update={
+        "user_name": name,
+        # update the message history
+        "messages": [
+            ToolMessage(
+                "Successfully looked up user information",
+                tool_call_id=runtime.tool_call_id
+            )
+        ]
+    })
+
 agent = create_agent(
     model="gpt-5-nano",
     tools=[get_user_info],
