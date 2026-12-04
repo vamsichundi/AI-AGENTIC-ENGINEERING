@@ -27,6 +27,6 @@ you can configure the basics directly with the `model=`, `tools=`, and `system_p
 - **Tools** -  Provide the agent with `tools`, pass any Python callable, LangChain tool, or tool dict
 - **SystemPrompt** - Shape how the agent approaches tasks. The `system prompt` parameter accepts a string or SystemMessage
 - **Structured Output** - Return a validated schema from the agent using `response_format=`
-- **Memory** -
+- **Memory** - Memory lets your application remember previous interactions within a single thread or conversatio
 - **AgentState** - Every agent manages its execution context through AgentState, a typed dictionary that holds the current conversation history and any custom fields your tools and middleware need.
 - **Context** - 
