@@ -29,7 +29,6 @@ you can configure the basics directly with the `model=`, `tools=`, and `system_p
 - **Structured Output** - Return a validated schema from the agent using `response_format=`
 - **Memory** - Memory lets your application remember previous interactions within a single thread or conversatio
 - **AgentState** - Every agent manages its execution context through AgentState, a typed dictionary that holds the current conversation history and any custom fields your tools and middleware need.
-- **Context** - 
 
 ```python
 from langchain.agents import create_agent
@@ -69,5 +68,74 @@ result = agent.invoke(
 result = agent.invoke(
     {"messages": [{"role": "user", "content": "What about tomorrow?"}]},
     config=config,
+)
+```
+## Configuring the Agent Harness
+
+<img width="750" height="360" alt="image" src="https://github.com/user-attachments/assets/5e79b3b5-c420-4c90-a820-dd941031875d" />
+
+
+**Naming Agent**: 
+
+use an identifier for the agent. This is especially useful when embedding the agent as a subgraph in multi-agent systems
+
+**Steering(Human in the loop)**:
+
+Full autonomy isn’t always appropriate. Steering lets you place humans at specific decision points—before destructive writes, expensive API calls, or anything requiring judgment—without restructuring your agent. The agent pauses and waits; a human approves, edits, or rejects; execution continue
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain.tools import tool
+
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[search],
+    middleware=[HumanInTheLoopMiddleware(interrupt_on={"write_file": True})],
+)
+```
+
+**Fault Tolerance**:
+Agents in production encounter failures that rarely appear in development: rate limits, model timeouts, transient API errors. Fault tolerance middleware handles these at the infrastructure level 
+
+```python
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[search],
+    middleware=[
+        ModelRetryMiddleware(max_retries=3),
+        ToolRetryMiddleware(max_retries=2),
+    ],
+)
+```
+
+**Guardrails**:
+Guardrails intercept data as it flows through the agent loop, applying compliance rules or content policies 
+
+```python
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[search],
+    middleware=[
+        ModelRetryMiddleware(max_retries=3),
+        ToolRetryMiddleware(max_retries=2),
+    ],
 )
 ```
