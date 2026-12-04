@@ -42,6 +42,7 @@
 
 ### `langchain.messages`
 - `AIMessage` — Message representing a response produced by a chat model.
+- `AnyMessage` — Union or base type annotation covering standard chat message types in state and handlers.
 - `RemoveMessage` — Removes specific messages from state history by message ID.
 - `ToolMessage` — Message representing the result or error output returned from a tool call.
 
