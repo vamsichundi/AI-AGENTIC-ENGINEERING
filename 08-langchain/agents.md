@@ -6,6 +6,27 @@ A harness is everything around that loop: the prompt, the tools, and any middlew
 
 <img width="450" height="460" alt="image" src="https://github.com/user-attachments/assets/5ed48c7f-4851-461e-8697-2bc5ca04c4c3" />
 
-<[!
+> [!IMPORTANT]
+> Agent = Model + Harness
+
+`create_agent` is a highly configurable harness. At its simplest, you can create one with:
+
+```python
+from langchain.agents import create_agent
+
+agent = create_agent(model="openai:gpt-6.1-sol", tools=tools)
+```
+you can configure the basics directly with the `model=`, `tools=`, and `system_prompt=` parameters
+
+## Core components
+
+<img width="560" height="500" alt="image" src="https://github.com/user-attachments/assets/4cbc7afa-b2ff-4b61-82b0-b5d6dc8376ca" />
 
 
+- **Model** - Pass a model identifier string (`"provider:model"`) or an initialized model instance to select the model for your agent.
+- **Tools** -  Provide the agent with `tools`, pass any Python callable, LangChain tool, or tool dict
+- **SystemPrompt** - Shape how the agent approaches tasks. The `system prompt` parameter accepts a string or SystemMessage
+- **Structured Output** - Return a validated schema from the agent using `response_format=`
+- **Memory** -
+- **AgentState** - Every agent manages its execution context through AgentState, a typed dictionary that holds the current conversation history and any custom fields your tools and middleware need.
+- **Context** - 
