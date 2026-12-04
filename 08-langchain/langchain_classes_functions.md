@@ -42,10 +42,13 @@
 ```
 
 ```python
-  from langgraph.checkpoint.memory import
+  from langgraph.postgres.memory import
     - InMemorySaver()
 ```
-
+```python
+  from langgraph.checkpoint.memory import
+    - PostgresSaver
+```
 ```python
   from Typing import
     - TypedDict
