@@ -163,6 +163,58 @@ agent = create_agent(
 3. using `@before_model`
 4. using `@after_model`
 
+**using tools**
+Access short term memory (state) in a tool using the runtime parameter (typed as ToolRuntime)
+
+```python
+class CustomState(AgentState):
+    user_id: str
+
+@tool
+def get_user_info(runtime: ToolRuntime) -> str:
+    """Look up user info."""
+    user_id = runtime.state["user_id"]
+    return "User is John Smith" if user_id == "user_123" else "Unknown user"
+
+agent = create_agent(
+    model="gpt-5-nano",
+    tools=[get_user_info],
+    state_schema=CustomState,
+)
+
+result = agent.invoke({
+    "messages": "look up user information",
+    "user_id": "user_123"
+})
+```
+
+**using prompts** 
+
+Access short term memory (state) in middleware to create dynamic prompts based on conversation history or custom state fields
+
+> [!IMPORTANT]
+> We can access memory only through context (ex: **request.runtime.context["user_name"]**)
+
+```python
+from langchain.agents.middleware import dynamic_prompt, ModelRequest
+
+class CustomContext(TypedDict):
+    user_name: str
+
+@dynamic_prompt
+def dynamic_system_prompt(request: ModelRequest) -> str:
+    user_name = request.runtime.context["user_name"]
+    system_prompt = f"You are a helpful assistant. Address the user as {user_name}."
+    return system_prompt
+
+agent = create_agent(
+    model="gpt-5-nano",
+    tools=[get_weather],
+    middleware=[dynamic_system_prompt],
+    context_schema=CustomContext,
+)
+```
+
 **using `@before_model`**
 
 Access short term memory (state) in @before_model middleware via `AgentState` to process messages before model calls.
