@@ -1,37 +1,62 @@
 ## Langchain frequently used classes, functions and properties
 
 ```python
-  **from langchain.agents**
-    - create_agent()
+   from langchain.chat_models
+     - init_chat_model()
 ```
-  
+
+```python
+   from langchain_core.output_parsers
+     - PydanticOutputParser
+```
+```python
+   from langchain_core.prompts
+     - ChatPromptTemplate
+```
+```python
+   from langchain_classic.output_parsers
+     - OutputFixingParser
+```
+
+
+```python
+   from langchain.agents
+     - create_agent()
+```
+```python
+   from langchain.agents.structured_output
+     - ProviderStrategy
+     - ToolStrategy
+     - StructuredOutputValidationError
+     - MultipleStructuredOutputsError
+```
+
+```python
+   from langchain.agents.middleware
+     - ModelRefusalMiddleware
+```
+
 ```python
   from langchain.tools import
-
-    `tool`
+    - tool
 ```
 
 ```python
   from langgraph.checkpoint.memory import
-
-    `InMemorySaver`
-```
-```python
-  from langchain.agents import
-
-    `create_agent`
+    - InMemorySaver()
 ```
 
 ```python
-  from pydantic import BaseModel, Field
-
-    - BaseModel
-    - Field
+  from Typing import
+    - TypedDict
+    - Any
+    - Literal
+    - Dict
+    - Union
 ```
 
 ```python
-  from pydantic import BaseModel, Field
-
+  from pydantic import
     - BaseModel
     - Field
 ```
