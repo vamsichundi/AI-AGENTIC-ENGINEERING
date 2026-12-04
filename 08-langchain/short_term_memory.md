@@ -163,7 +163,8 @@ agent = create_agent(
 3. using `@before_model`
 4. using `@after_model`
 
-**using tools**
+**using tools** (read & write)
+
 Access short term memory (state) in a tool using the runtime parameter (typed as ToolRuntime)
 
 ```python
