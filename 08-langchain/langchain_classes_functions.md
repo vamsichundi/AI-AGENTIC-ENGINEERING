@@ -1,11 +1,21 @@
 ## Langchain frequently used classes, functions and properties
 
 ```python
-  from langchain.agents import
+  **from langchain.agents**
+    - create_agent()
+```
+  
+```python
+  from langchain.tools import
 
-    create_agent
+    `tool`
 ```
 
+```python
+  from langgraph.checkpoint.memory import
+
+    `InMemorySaver`
+```
 ```python
   from langchain.agents import
 
@@ -13,12 +23,15 @@
 ```
 
 ```python
-  from langchain.agents import
+  from pydantic import BaseModel, Field
 
-    `create_agent`
+    - BaseModel
+    - Field
 ```
-```python
-  from langchain.agents import
 
-    `create_agent`
+```python
+  from pydantic import BaseModel, Field
+
+    - BaseModel
+    - Field
 ```
