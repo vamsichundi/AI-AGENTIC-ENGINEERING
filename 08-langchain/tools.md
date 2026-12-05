@@ -39,7 +39,7 @@ We can give complex inputs info thru pydantic models (`args_schema`)
 >`config`, `runtime` parameter names are reserved and cannot be used as tool arguments.
 
 ## Tool Execution
-We can choose different return values for your tools:
+The return value is converted to a `ToolMessage`. We can choose different return values for your tools:
 - Return a `string` for human-readable results.
 - Return an object`(dict)` for structured results the model should parse.
 - Return an object `(TypedDict)` for  multimodal tool results
