@@ -1,4 +1,3 @@
-```markdown
 ## LangChain & LangGraph Frequently Used Classes, Functions, and Types
 
 ### `langchain.chat_models`
@@ -121,5 +120,3 @@
 ### `pydantic`
 - `BaseModel`
 - `Field`
-
-```
