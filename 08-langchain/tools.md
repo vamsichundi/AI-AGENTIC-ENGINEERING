@@ -37,3 +37,20 @@ We can give complex inputs info thru pydantic models (`args_schema`)
 ```
 >[!important]
 >`config`, `runtime` parameter names are reserved and cannot be used as tool arguments.
+
+## Tool Execution
+We can choose different return values for your tools:
+- Return a `string` for human-readable results.
+- Return an object`(dict)` for structured results the model should parse.
+- Return an object `(TypedDict)` for  multimodal tool results
+- Return a `Command` with optional message when you need to write to state
+
+```python
+@tool
+def capture_screenshot() -> list[dict]:
+    """Capture a screenshot of the current page."""
+    return [
+        {"type": "text", "text": "Screenshot of the current page:"},
+        {"type": "image", "url": "https://example.com/page.png"},
+    ]
+```
