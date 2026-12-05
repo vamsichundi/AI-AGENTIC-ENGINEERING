@@ -1,7 +1,11 @@
+```markdown
 ## LangChain & LangGraph Frequently Used Classes, Functions, and Types
 
 ### `langchain.chat_models`
 - `init_chat_model` — Instantiates a chat model from a provider/model identifier.
+
+### `langchain_openai`
+- `ChatOpenAI` — Chat model wrapper for OpenAI models.
 
 ### `langchain.agents`
 - `create_agent` — Creates an agent with a model, tools, middleware, checkpointer, and structured output config.
@@ -11,7 +15,6 @@
 - `SummarizationMiddleware` — Summarizes older conversation history when token or message thresholds are reached while keeping recent context.
 - `HumanInTheLoopMiddleware` — Pauses agent execution for human approval, editing, or rejection before running selected tools.
 - `ToolErrorMiddleware` — Catches tool execution exceptions and converts them into error messages the model can recover from.
-- `ToolCallRequest` — Request object passed into tool error or tool-wrapping handlers with tool call details.
 - `ToolRetryMiddleware` — Retries failed tool calls using configurable retry counts and exponential backoff.
 - `ModelRetryMiddleware` — Retries failed model calls using configurable retry counts and exponential backoff.
 - `ModelFallbackMiddleware` — Falls back to alternative models when the primary model fails or raises an error.
@@ -33,12 +36,16 @@
 - `before_model` — Decorator for running hook logic before each model call.
 - `after_model` — Decorator for running hook logic after each model response.
 - `wrap_model_call` — Decorator for intercepting, modifying, retrying, or handling errors around model calls.
+- `wrap_tool_call` — Decorator for intercepting, modifying, retrying, or handling errors around tool calls.
 
 ### `langchain.agents.structured_output`
 - `ProviderStrategy` — Uses native provider schema enforcement for structured responses.
 - `ToolStrategy` — Extracts structured output via tool calling.
 - `StructuredOutputValidationError` — Raised when structured output fails validation.
 - `MultipleStructuredOutputsError` — Raised when multiple structured outputs are returned unexpectedly.
+
+### `langchain.mcp`
+- `MCPAdapter` — Adapts Model Context Protocol (MCP) servers/tools for use within LangChain workflows and agents.
 
 ### `langchain.messages`
 - `AIMessage` — Message representing a response produced by a chat model.
@@ -52,6 +59,9 @@
 - `tool` — Decorator (`@tool`) for exposing a Python function as an agent tool.
 - `ToolRuntime` — Runtime parameter injected into tools for accessing state, store, config, and stream capabilities.
 
+### `langchain.tools.tool_node`
+- `ToolCallRequest` — Request object passed into tool-wrapping or tool-execution handlers with tool call details.
+
 ### `langchain_core.exceptions`
 - `ModelRefusalError` — Exception raised when a model refuses to fulfill a request.
 
@@ -64,6 +74,9 @@
 ### `langchain_core.runnables`
 - `Runnable` — Base interface for composable LangChain units supporting `invoke`, `ainvoke`, `stream`, `astream`, and `batch`.
 - `RunnableConfig` — Execution config dictionary (e.g., `thread_id`, callbacks, tags, metadata).
+
+### `langchain_core.utils.uuid`
+- `uuid7` — Generates a time-ordered UUIDv7 identifier.
 
 ### `langchain_classic.output_parsers`
 - `OutputFixingParser` — Retries parsing by asking a model to fix invalid output formatting.
@@ -89,6 +102,13 @@
 
 ### `langgraph.types`
 - `Command` — Control object returned from a node or tool to update state and direct graph routing.
+- `interrupt` — Pauses graph or agent execution and surfaces a payload to resume with user input.
+
+### `collections.abc`
+- `Callable`
+
+### `dataclasses`
+- `dataclass`
 
 ### `typing`
 - `TypedDict`
@@ -101,3 +121,5 @@
 ### `pydantic`
 - `BaseModel`
 - `Field`
+
+```
