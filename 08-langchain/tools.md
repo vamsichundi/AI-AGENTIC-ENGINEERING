@@ -43,14 +43,28 @@ The return value is converted to a `ToolMessage`. We can choose different return
 - Return a `string` for human-readable results.
 - Return an object`(dict)` for structured results the model should parse.
 - Return an object `(TypedDict)` for  multimodal tool results
-- Return a `Command` with optional message when you need to write to state
-
 ```python
-@tool
-def capture_screenshot() -> list[dict]:
-    """Capture a screenshot of the current page."""
-    return [
-        {"type": "text", "text": "Screenshot of the current page:"},
-        {"type": "image", "url": "https://example.com/page.png"},
-    ]
-```
+    @tool
+    def capture_screenshot() -> list[dict]:
+        """Capture a screenshot of the current page."""
+        return [
+            {"type": "text", "text": "Screenshot of the current page:"},
+            {"type": "image", "url": "https://example.com/page.png"},
+        ]
+    ```
+- Return a `Command` with optional message when you need to write to state
+    ```python
+        @tool
+        def test_tool_for_command(runtime: ToolRutime, language: str) -> Command:
+            return Command(
+                update = {
+                    "preferred_language": language,
+                    "messages": {
+                        ToolMessage(
+                            content="Hello"+ {language},
+                            tool_call_id=runtime.tool_call_id
+                        )
+                    }
+                }
+            )
+    ```
