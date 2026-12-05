@@ -38,6 +38,25 @@ We can give complex inputs info thru pydantic models (`args_schema`)
 >[!important]
 >`config`, `runtime` parameter names are reserved and cannot be used as tool arguments.
 
+
+## Tools accessing context
+
+Tools can access runtime information thru `ToolRuntime` like conversation history, user data, and persistent memory and update this information from within your tools.
+
+                         ┌────────────────────┐
+                         │    ToolRuntime     │
+                         └─────────┬──────────┘
+                                   │
+         ┌─────────────────────────┼─────────────────────────┐
+         ▼                         ▼                         ▼
+    ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+    │  Memory & Data  │       │ Execution Meta  │       │     Control     │
+    └────────┬────────┘       └────────┬────────┘       └────────┬────────┘
+               │                         │                         │
+               ├─ State (Short-term)     ├─ Execution Info         ├─ Stream Writer
+               ├─ Context (Immutable)    ├─ Server Info            └─ Config (Runnable)
+               └─ Store (Long-term)      └─ Tool Call ID
+       
 ## Tool Execution
 The return value is converted to a `ToolMessage`. We can choose different return values for your tools:
 - Return a `string` for human-readable results.
