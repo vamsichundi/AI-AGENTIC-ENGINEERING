@@ -79,6 +79,74 @@ result = agent.invoke(
 
 use an identifier for the agent. This is especially useful when embedding the agent as a subgraph in multi-agent systems
 
+**Execution Environment**:
+The execution environment gives 
+- the agent a workspace:
+- tools it can call,
+- a filesystem for reading and writing files across turns, and
+- code execution for running scripts or
+- shell commands
+  
+**Context Management**:
+Every model call has a fixed context window. As an agent runs, that window fills with accumulating history, tool results, and intermediate steps
+
+- `Summarization` compresses history before overflow hits;
+- `memory` loads persistent instructions at startup so knowledge carries across sessions;
+- `skills` surface domain knowledge on demand rather than loading everything upfront.
+
+```python
+from deepagents.backends import StateBackend
+from deepagents.middleware import FilesystemMiddleware, MemoryMiddleware, SkillsMiddleware, SummarizationMiddleware
+
+backend = StateBackend()
+model = "openai:gpt-6.1-sol"
+
+agent = create_agent(
+    model=model,
+    tools=[search],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        SummarizationMiddleware(model=model, backend=backend),
+        MemoryMiddleware(backend=backend, sources=["./AGENTS.md"]),
+        SkillsMiddleware(backend=backend, sources=["./skills/"]),
+    ],
+)
+```
+**Delegation**:(Planning & Subagents):
+Complex tasks often exceed what one context window can handle. Delegation lets the main agent break work into pieces, hand them to subagents that each run in their own isolated context
+
+```python
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+
+backend = StateBackend()
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[search],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        TodoListMiddleware(),
+        SubAgentMiddleware(
+            backend=backend,
+            subagents=[
+                {
+                    "name": "researcher",
+                    "description": "Searches and returns a structured summary.",
+                    "system_prompt": "Use the search tool to research the question and summarize key points.",
+                    "tools": [search],
+                    "model": "anthropic:claude-sonnet-4-6",
+                    "middleware": [],
+                }
+            ],
+        ),
+    ],
+)
+```
+
 **Steering(Human in the loop)**:
 
 Full autonomy isn’t always appropriate. Steering lets you place humans at specific decision points—before destructive writes, expensive API calls, or anything requiring judgment—without restructuring your agent. The agent pauses and waits; a human approves, edits, or rejects; execution continue
