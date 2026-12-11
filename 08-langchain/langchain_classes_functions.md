@@ -11,6 +11,9 @@
 - `AgentState` — Default state definition carrying messages and agent state.
 
 ### `langchain.agents.middleware`
+- `AgentMiddleware` — Base class for creating custom class-based agent middleware with hooks and state extensions.
+- `AgentState` — Default agent state schema type re-exported for middleware hooks and state typing.
+- `hook_config` — Decorator for attaching execution and routing configuration (such as jump/end targets) to middleware hook methods.
 - `SummarizationMiddleware` — Summarizes older conversation history when token or message thresholds are reached while keeping recent context.
 - `HumanInTheLoopMiddleware` — Pauses agent execution for human approval, editing, or rejection before running selected tools.
 - `ToolErrorMiddleware` — Catches tool execution exceptions and converts them into error messages the model can recover from.
